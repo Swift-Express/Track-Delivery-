@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Track Your Shipment — Swift Express Delivery Company</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink-dark:#0A1F3D;
@@ -24,8 +24,11 @@
 body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--text);line-height:1.5;min-height:100vh;}
 h1,h2,h3{font-family:'Space Grotesk',sans-serif;}
 
-header{background:linear-gradient(120deg,var(--ink-dark),var(--ink-mid));color:#fff;padding:26px 22px;}
+header{background:linear-gradient(120deg,var(--ink-dark),var(--ink-mid));color:#fff;padding:20px 22px;}
 .header-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;}
+.header-clock{margin-left:auto;text-align:right;flex-shrink:0;}
+.clock-time{font-family:'JetBrains Mono',monospace;font-size:1.15rem;font-weight:500;color:#fff;letter-spacing:0.04em;line-height:1;}
+.clock-date{font-size:0.7rem;color:rgba(255,255,255,0.55);letter-spacing:0.06em;margin-top:4px;}
 .mark{width:42px;height:42px;border-radius:10px;flex-shrink:0;
   background:linear-gradient(135deg,var(--sky-accent),var(--ink));
   display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.95rem;
@@ -101,9 +104,202 @@ main{max-width:760px;margin:0 auto;padding:30px 18px 60px;}
 .empty-state .icon{font-size:2.6rem;margin-bottom:14px;}
 
 footer{text-align:center;padding:24px;font-size:0.78rem;color:var(--slate);}
+
+/* ═══════════════════════════════════════════
+   LUXURY SPLASH SCREEN
+═══════════════════════════════════════════ */
+#splash{
+  position:fixed;inset:0;z-index:99999;
+  background:linear-gradient(160deg,#020c1b 0%,#041628 30%,#062448 60%,#030f22 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;
+  transition:opacity 0.9s cubic-bezier(.77,0,.18,1),transform 0.9s cubic-bezier(.77,0,.18,1);
+}
+#splash.dismiss{opacity:0;transform:scale(1.06);pointer-events:none;}
+#splash-stars{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) ease-in-out infinite var(--delay,0s);}
+@keyframes twinkle{0%,100%{opacity:0.05;transform:scale(1);}50%{opacity:var(--op,.8);transform:scale(1.4);}}
+#splash-headline{
+  position:relative;z-index:2;text-align:center;padding:0 28px;margin-bottom:44px;
+  animation:headFadeIn 1.2s cubic-bezier(.22,1,.36,1) forwards;opacity:0;
+}
+@keyframes headFadeIn{0%{opacity:0;transform:translateY(-28px) scale(0.95);}100%{opacity:1;transform:translateY(0) scale(1);}}
+#splash-headline .thank{
+  font-family:'Playfair Display',serif;font-size:clamp(1.15rem,3.8vw,2rem);font-weight:900;
+  letter-spacing:0.03em;line-height:1.25;color:#fff;
+  text-shadow:none;
+}
+#splash-headline .tagline{
+  margin-top:14px;font-family:'Cormorant Garamond',serif;font-size:clamp(0.82rem,2.2vw,1.08rem);
+  font-weight:600;color:rgba(255,215,0,0.82);letter-spacing:0.05em;line-height:1.6;
+  text-shadow:none;
+}
+.gold-divider{width:200px;height:1.5px;margin:14px auto 0;
+  background:linear-gradient(90deg,transparent,#d4af37,#ffe066,#d4af37,transparent);
+  border-radius:2px;box-shadow:0 0 14px rgba(212,175,55,0.45);}
+#splash-center{
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:center;
+  width:260px;height:260px;
+  animation:centerPop 1s cubic-bezier(.22,1,.36,1) 0.3s forwards;opacity:0;
+}
+@keyframes centerPop{0%{opacity:0;transform:scale(0.5);}100%{opacity:1;transform:scale(1);}}
+#ring-outer{position:absolute;inset:0;animation:spinCW 18s linear infinite;}
+#ring-arc{position:absolute;inset:40px;animation:spinCW 2.4s linear infinite;}
+@keyframes spinCW{to{transform:rotate(360deg);}}
+/* Halo glow behind logo */
+#logo-halo{
+  position:absolute;width:130px;height:130px;border-radius:22px;
+  background:radial-gradient(circle,rgba(14,165,233,0.35) 0%,transparent 72%);
+  animation:haloPulse 2.8s ease-in-out infinite;
+}
+@keyframes haloPulse{
+  0%,100%{transform:scale(1);opacity:0.7;}
+  50%{transform:scale(1.18);opacity:1;}
+}
+/* Logo wrapper — spins slowly */
+#logo-spin-wrap{
+  position:absolute;
+  animation:logoSpin 8s ease-in-out infinite;
+}
+@keyframes logoSpin{
+  0%{transform:rotate(-4deg);}
+  25%{transform:rotate(4deg);}
+  50%{transform:rotate(-4deg);}
+  75%{transform:rotate(4deg);}
+  100%{transform:rotate(-4deg);}
+}
+#logo-core{
+  width:118px;height:118px;border-radius:22px;
+  background:linear-gradient(145deg,#062040,#0D2B52,#1A3F72);
+  border:2px solid rgba(14,165,233,0.55);
+  box-shadow:
+    0 0 0 4px rgba(14,165,233,0.18),
+    0 0 40px rgba(14,165,233,0.6),
+    0 0 80px rgba(14,165,233,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  animation:corePulse 2.8s ease-in-out infinite;
+}
+@keyframes corePulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(14,165,233,0.18),0 0 40px rgba(14,165,233,0.6),0 0 80px rgba(14,165,233,0.25),inset 0 1px 0 rgba(255,255,255,0.12);}
+  50%{box-shadow:0 0 0 8px rgba(14,165,233,0.1),0 0 60px rgba(14,165,233,0.85),0 0 120px rgba(14,165,233,0.38),inset 0 1px 0 rgba(255,255,255,0.18);}
+}
+#logo-core .se-big{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2.6rem;
+  color:#fff;letter-spacing:-0.04em;line-height:1;
+}
+#logo-core .co-name{
+  font-family:'Space Grotesk',sans-serif;font-size:0.48rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:rgba(14,165,233,0.85);font-weight:600;
+}
+#splash-progress{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  width:min(300px,72vw);animation:progFade 0.8s ease 0.8s forwards;opacity:0;
+}
+@keyframes progFade{to{opacity:1;}}
+#splash-progress .prog-label{font-family:'Space Grotesk',sans-serif;font-size:0.66rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.4);text-align:center;margin-bottom:8px;}
+#splash-progress .prog-track{height:2.5px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;}
+#splash-progress .prog-fill{height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,#0EA5E9,#38bdf8,#d4af37);box-shadow:0 0 12px rgba(14,165,233,0.65);transition:width 0.08s linear;}
+#splash-dots{display:flex;gap:10px;margin-top:16px;justify-content:center;}
+.sdot{width:5px;height:5px;border-radius:50%;background:rgba(14,165,233,0.55);animation:dotPulse 1.4s ease-in-out infinite;}
+.sdot:nth-child(2){animation-delay:.22s;}.sdot:nth-child(3){animation-delay:.44s;}
+@keyframes dotPulse{0%,80%,100%{transform:scale(1);opacity:0.45;}40%{transform:scale(1.6);opacity:1;}}
+.corner-orn{position:absolute;width:70px;height:70px;opacity:0.18;}
+.corner-orn.tl{top:16px;left:16px;}.corner-orn.tr{top:16px;right:16px;transform:scaleX(-1);}
+.corner-orn.bl{bottom:16px;left:16px;transform:scaleY(-1);}.corner-orn.br{bottom:16px;right:16px;transform:scale(-1);}
+
 </style>
 </head>
 <body>
+
+<!-- ═══════════════════════════════════════════
+     LUXURY SPLASH SCREEN
+═══════════════════════════════════════════ -->
+<div id="splash">
+
+  <!-- Corner ornaments -->
+  <div class="corner-orn tl"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4 L4 40 M4 4 L40 4" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/><circle cx="4" cy="4" r="3" fill="#d4af37"/><path d="M14 4 L14 14 L4 14" stroke="#d4af37" stroke-width="0.8" opacity="0.5"/></svg></div>
+  <div class="corner-orn tr"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4 L4 40 M4 4 L40 4" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/><circle cx="4" cy="4" r="3" fill="#d4af37"/><path d="M14 4 L14 14 L4 14" stroke="#d4af37" stroke-width="0.8" opacity="0.5"/></svg></div>
+  <div class="corner-orn bl"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4 L4 40 M4 4 L40 4" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/><circle cx="4" cy="4" r="3" fill="#d4af37"/><path d="M14 4 L14 14 L4 14" stroke="#d4af37" stroke-width="0.8" opacity="0.5"/></svg></div>
+  <div class="corner-orn br"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4 L4 40 M4 4 L40 4" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/><circle cx="4" cy="4" r="3" fill="#d4af37"/><path d="M14 4 L14 14 L4 14" stroke="#d4af37" stroke-width="0.8" opacity="0.5"/></svg></div>
+
+  <!-- Particle stars -->
+  <div id="splash-stars"></div>
+
+  <!-- Gold horizontal accent lines -->
+  <div class="gold-line" style="top:22%;"></div>
+  <div class="gold-line" style="bottom:22%;"></div>
+
+  <!-- 3D Headline Text -->
+  <div id="splash-headline">
+    <div class="thank">Thank You for Choosing<br>Swift Express Delivery Company</div>
+    <div class="gold-divider"></div>
+    <div class="tagline">
+      Your shipment is 100% safe &amp; secure<br>
+      while we are on our way to your destination for delivery
+    </div>
+  </div>
+
+  <!-- Spinner Assembly — Company Logo Centric -->
+  <div id="splash-center">
+
+    <!-- Outer orbit ring with company name text -->
+    <div id="ring-outer">
+      <svg width="260" height="260" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="outerCircle" d="M 130,130 m -118,0 a 118,118 0 1,1 236,0 a 118,118 0 1,1 -236,0"/>
+          <linearGradient id="goldRing" x1="0" y1="0" x2="260" y2="260" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#d4af37"/>
+            <stop offset="50%" stop-color="#ffe066"/>
+            <stop offset="100%" stop-color="#d4af37"/>
+          </linearGradient>
+        </defs>
+        <circle cx="130" cy="130" r="126" stroke="url(#goldRing)" stroke-width="0.8" opacity="0.4"/>
+        <circle cx="130" cy="130" r="118" stroke="rgba(14,165,233,0.3)" stroke-width="1.2" stroke-dasharray="3 7"/>
+        <text font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600" letter-spacing="5" fill="rgba(212,175,55,0.9)">
+          <textPath href="#outerCircle">
+            ✦ SWIFT EXPRESS DELIVERY COMPANY ✦ RELIABLE · FAST · GLOBAL ✦
+          </textPath>
+        </text>
+      </svg>
+    </div>
+
+    <!-- Spinning arc ring behind the logo -->
+    <div id="ring-arc">
+      <svg width="180" height="180" viewBox="0 0 180 180" fill="none">
+        <circle cx="90" cy="90" r="82" stroke="rgba(14,165,233,0.15)" stroke-width="6"/>
+        <circle cx="90" cy="90" r="82" stroke="url(#arcGrad)" stroke-width="6"
+          stroke-dasharray="80 200" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="arcGrad" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0EA5E9"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- The Company Logo — large SE badge, spinning slowly -->
+    <div id="logo-spin-wrap">
+      <div id="logo-core">
+        <div class="se-big">SE</div>
+        <div class="co-name">Swift Express</div>
+      </div>
+    </div>
+
+    <!-- Glowing halo behind logo -->
+    <div id="logo-halo"></div>
+
+  </div><!-- /#splash-center -->
+
+  <!-- Progress bar -->
+  <div id="splash-progress">
+    <div class="prog-label">Initialising secure tracking portal…</div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div id="splash-dots"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div></div>
+  </div>
+
+</div><!-- /#splash -->
 
 <header>
   <div class="header-inner">
@@ -111,6 +307,10 @@ footer{text-align:center;padding:24px;font-size:0.78rem;color:var(--slate);}
     <div>
       <div class="name">Swift Express Delivery Company</div>
       <div class="tag">Reliable · Fast · Global</div>
+    </div>
+    <div class="header-clock">
+      <div class="clock-time" id="liveClock">00:00:00</div>
+      <div class="clock-date" id="liveDate">—</div>
     </div>
   </div>
 </header>
@@ -169,8 +369,8 @@ footer{text-align:center;padding:24px;font-size:0.78rem;color:var(--slate);}
 </footer>
 
 <script>
-const JSONBIN_BIN_ID   = '6a42036ff5f4af5e293fbe91';
-const JSONBIN_ACCESS_KEY = '$2a$10$VhKQ637EoLR/qmEAR2Z.XuaWAGubH7O4BSstH1qXGbGCnkYLMkkz';
+const JSONBIN_BIN_ID   = '6a44837dda38895dfe195c05';
+const JSONBIN_ACCESS_KEY = '$2a$10$QimqVDYkV86amG4g1nii..4alrC.gyKE/xmbC7YGSddHMQD.OZpz2';
 const JSONBIN_BASE     = 'https://api.jsonbin.io/v3/b/' + JSONBIN_BIN_ID;
 
 const STAGES = ['Shipment Created','Picked Up','Warehouse','Airport','Customs',
@@ -300,6 +500,55 @@ document.getElementById('trackInput').addEventListener('keydown', e => { if (e.k
     lookupShipment();
   }
 })();
+
+/* ─── Splash screen logic ─── */
+(function(){
+  // Create stars
+  const starsEl = document.getElementById('splash-stars');
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.8;
+    s.style.cssText = [
+      'width:'+size+'px', 'height:'+size+'px',
+      'left:'+(Math.random()*100)+'%', 'top:'+(Math.random()*100)+'%',
+      '--d:'+(Math.random()*4+2)+'s',
+      '--delay:'+(Math.random()*5)+'s',
+      '--op:'+(Math.random()*0.6+0.3),
+    ].join(';');
+    starsEl.appendChild(s);
+  }
+
+  // Progress bar
+  const fill = document.getElementById('progFill');
+  let pct = 0;
+  const interval = setInterval(() => {
+    pct = Math.min(pct + (Math.random() * 1.4 + 0.3), 100);
+    fill.style.width = pct + '%';
+    if (pct >= 100) clearInterval(interval);
+  }, 60);
+
+  // Dismiss after 4.2s
+  setTimeout(() => {
+    const splash = document.getElementById('splash');
+    splash.classList.add('dismiss');
+    setTimeout(() => { splash.style.display = 'none'; }, 950);
+  }, 7000);
+})();
+
+/* ─── Live clock ─── */
+(function(){
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    const now = new Date();
+    const h = pad(now.getHours()), m = pad(now.getMinutes()), s = pad(now.getSeconds());
+    document.getElementById('liveClock').textContent = h+':'+m+':'+s;
+    document.getElementById('liveDate').textContent  = now.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
 </script>
 </body>
 </html>
