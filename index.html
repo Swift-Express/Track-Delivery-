@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Your Shipment — Swift Express Delivery Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink-dark:#0A1F3D;
+  --ink-mid:#0D2B52;
+  --ink:#1A3F72;
+  --sky-accent:#0EA5E9;
+  --sky-light:#E0F2FE;
+  --off-white:#F0F7FF;
+  --slate:#4A6080;
+  --text:#0D1F36;
+  --border:#B0CFEA;
+  --red:#B23A3A;
+  --green:#1AA37A;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--text);line-height:1.5;min-height:100vh;}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;}
+
+header{background:linear-gradient(120deg,var(--ink-dark),var(--ink-mid));color:#fff;padding:26px 22px;}
+.header-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;}
+.mark{width:42px;height:42px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--sky-accent),var(--ink));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.95rem;
+  border:2px solid rgba(255,255,255,0.25);}
+header .name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;}
+header .tag{font-size:0.78rem;color:rgba(255,255,255,0.6);}
+
+main{max-width:760px;margin:0 auto;padding:30px 18px 60px;}
+
+.search-card{background:#fff;border-radius:16px;border:1px solid var(--border);padding:26px;margin-bottom:24px;}
+.search-card h1{font-size:1.3rem;color:var(--ink-dark);margin-bottom:4px;}
+.search-card .sub{color:var(--slate);font-size:0.88rem;margin-bottom:18px;}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;}
+.search-row input{flex:1;min-width:200px;padding:13px 15px;border-radius:9px;border:1.5px solid var(--border);
+  font-family:'JetBrains Mono',monospace;font-size:0.95rem;text-transform:uppercase;}
+.search-row input:focus{outline:none;border-color:var(--sky-accent);box-shadow:0 0 0 3px rgba(14,165,233,0.14);}
+.btn{border:none;border-radius:9px;padding:13px 24px;font-family:'Space Grotesk',sans-serif;font-weight:600;
+  font-size:0.92rem;cursor:pointer;background:var(--ink);color:#fff;transition:background .15s,transform .15s;}
+.btn:hover{background:var(--sky-accent);transform:translateY(-1px);}
+.search-err{margin-top:12px;font-size:0.85rem;color:var(--red);font-weight:500;display:none;}
+.spinner{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,0.3);
+  border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.result{display:none;}
+.result.show{display:block;}
+
+.summary-card{background:#fff;border-radius:16px;border:1px solid var(--border);padding:26px;margin-bottom:20px;}
+.summary-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:18px;}
+.summary-id{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--ink-dark);}
+.summary-id .lbl{display:block;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--slate);font-weight:600;font-family:'Inter',sans-serif;margin-bottom:3px;}
+.status-pill{display:inline-block;padding:7px 16px;border-radius:99px;font-size:0.78rem;font-weight:700;
+  letter-spacing:0.03em;text-transform:uppercase;}
+.status-pill.delivered{background:rgba(26,163,122,0.15);color:var(--green);}
+.status-pill.transit{background:rgba(14,165,233,0.13);color:var(--sky-accent);}
+.status-pill.pending{background:rgba(74,96,128,0.13);color:var(--slate);}
+.status-pill.customs{background:rgba(180,140,30,0.15);color:#7a5c10;}
+
+.route-row{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+.route-pt{flex:1;}
+.route-pt .lbl{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--slate);font-weight:600;margin-bottom:3px;}
+.route-pt .val{font-weight:600;color:var(--ink-dark);font-size:0.98rem;}
+.route-arrow{color:var(--sky-accent);font-size:1.3rem;flex-shrink:0;}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:18px;border-top:1px solid var(--sky-light);padding-top:14px;}
+@media(max-width:480px){.info-grid{grid-template-columns:1fr;}}
+.info-item{padding:8px 0;}
+.info-item .k{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--slate);font-weight:600;}
+.info-item .v{font-weight:600;color:var(--ink-dark);font-size:0.92rem;margin-top:2px;}
+
+.timeline-card{background:linear-gradient(180deg,#15161b,#0c0d11);border-radius:18px;padding:26px 24px;color:#fff;
+  border:1px solid rgba(255,255,255,0.06);margin-bottom:20px;}
+.timeline-card h2{font-size:1.15rem;margin-bottom:2px;color:#fff;}
+.timeline-card .tl-sub{font-size:0.82rem;color:rgba(255,255,255,0.5);margin-bottom:18px;}
+.tl-item{display:flex;align-items:flex-start;gap:14px;padding:10px 0;position:relative;}
+.tl-item:not(:last-child)::before{content:'';position:absolute;left:10px;top:30px;bottom:-6px;width:1.5px;background:rgba(255,255,255,0.12);}
+.tl-item.done:not(:last-child)::before{background:var(--sky-accent);}
+.tl-check{width:21px;height:21px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:0.72rem;border:1.5px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.3);margin-top:1px;background:#0c0d11;z-index:1;}
+.tl-item.done .tl-check{background:var(--sky-accent);border-color:var(--sky-accent);color:#fff;}
+.tl-item.current .tl-check{background:#fff;border-color:#fff;color:var(--ink-dark);box-shadow:0 0 0 5px rgba(14,165,233,0.25);}
+.tl-body{flex:1;padding-top:1px;}
+.tl-label{font-family:'JetBrains Mono',monospace;font-size:0.92rem;color:rgba(255,255,255,0.4);font-weight:500;}
+.tl-item.done .tl-label{color:#fff;}
+.tl-item.current .tl-label{color:var(--sky-accent);font-weight:600;}
+.tl-time{font-size:0.76rem;color:rgba(255,255,255,0.35);margin-top:2px;font-family:'JetBrains Mono',monospace;}
+.tl-note{font-size:0.8rem;color:rgba(255,255,255,0.55);margin-top:3px;}
+
+.notes-card{background:#fff;border-radius:14px;border:1px solid var(--border);padding:20px 22px;font-size:0.88rem;color:var(--slate);}
+.notes-card b{color:var(--ink-dark);}
+
+.empty-state{text-align:center;padding:50px 20px;color:var(--slate);}
+.empty-state .icon{font-size:2.6rem;margin-bottom:14px;}
+
+footer{text-align:center;padding:24px;font-size:0.78rem;color:var(--slate);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <span class="mark">SE</span>
+    <div>
+      <div class="name">Swift Express Delivery Company</div>
+      <div class="tag">Reliable · Fast · Global</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="search-card">
+    <h1>Track Your Shipment</h1>
+    <div class="sub">Enter your tracking ID below — e.g. SWEX-2026-48213</div>
+    <div class="search-row">
+      <input type="text" id="trackInput" placeholder="Enter tracking ID">
+      <button class="btn" id="trackBtn" onclick="lookupShipment()">Track</button>
+    </div>
+    <div class="search-err" id="searchErr">No shipment found with that tracking ID. Please check and try again.</div>
+  </div>
+
+  <div class="result" id="resultArea">
+    <div class="summary-card">
+      <div class="summary-top">
+        <div class="summary-id"><span class="lbl">Tracking ID</span><span id="r_id">—</span></div>
+        <span class="status-pill" id="r_statusPill">—</span>
+      </div>
+      <div class="route-row">
+        <div class="route-pt"><div class="lbl">From</div><div class="val" id="r_origin">—</div></div>
+        <div class="route-arrow">→</div>
+        <div class="route-pt"><div class="lbl">To</div><div class="val" id="r_destination">—</div></div>
+      </div>
+      <div class="info-grid">
+        <div class="info-item"><div class="k">Receiver</div><div class="v" id="r_receiver">—</div></div>
+        <div class="info-item"><div class="k">Goods</div><div class="v" id="r_goods">—</div></div>
+        <div class="info-item"><div class="k">Service</div><div class="v" id="r_service">—</div></div>
+        <div class="info-item"><div class="k">Weight</div><div class="v" id="r_weight">—</div></div>
+        <div class="info-item"><div class="k">Date Shipped</div><div class="v" id="r_dateShipped">—</div></div>
+        <div class="info-item"><div class="k">Expected Delivery</div><div class="v" id="r_eta">—</div></div>
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <h2>Tracking Timeline</h2>
+      <div class="tl-sub">Customer sees</div>
+      <div id="r_timeline"></div>
+    </div>
+
+    <div class="notes-card" id="r_notesCard" style="display:none;">
+      <b>Note from courier:</b> <span id="r_notes"></span>
+    </div>
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    <div class="icon">📦</div>
+    <div>Enter a tracking ID above to see your shipment's live status.</div>
+  </div>
+</main>
+
+<footer>
+  Swift Express Delivery Company · 506 S Spring St #13308, Los Angeles, CA 90013, USA · info.guaranteeshipping@gmail.com
+</footer>
+
+<script>
+const JSONBIN_BIN_ID   = '6a42036ff5f4af5e293fbe91';
+const JSONBIN_ACCESS_KEY = '$2a$10$VhKQ637EoLR/qmEAR2Z.XuaWAGubH7O4BSstH1qXGbGCnkYLMkkz';
+const JSONBIN_BASE     = 'https://api.jsonbin.io/v3/b/' + JSONBIN_BIN_ID;
+
+const STAGES = ['Shipment Created','Picked Up','Warehouse','Airport','Customs',
+  'Destination Country','Local Distribution','Out for Delivery','Delivered'];
+
+function esc(str) {
+  const d = document.createElement('div');
+  d.textContent = str || '';
+  return d.innerHTML;
+}
+function statusClass(s) {
+  if (s === 'Delivered') return 'delivered';
+  if (s === 'Customs') return 'customs';
+  if (s === 'Shipment Created') return 'pending';
+  return 'transit';
+}
+function fmtDate(iso) {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleString(undefined, { month:'short', day:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit' });
+}
+function fmtDateOnly(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso + (iso.includes('T') ? '' : 'T00:00:00'));
+  return d.toLocaleDateString(undefined, { month:'long', day:'numeric', year:'numeric' });
+}
+function setText(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val || '—';
+}
+
+async function fetchShipments() {
+  const r = await fetch(JSONBIN_BASE + '/latest', {
+    headers: { 'X-Access-Key': JSONBIN_ACCESS_KEY }
+  });
+  const d = await r.json();
+  return (d.record && d.record.shipments) || {};
+}
+
+async function lookupShipment() {
+  const id = document.getElementById('trackInput').value.trim().toUpperCase();
+  const err = document.getElementById('searchErr');
+  const btn = document.getElementById('trackBtn');
+  err.style.display = 'none';
+  if (!id) { err.textContent = 'Please enter a tracking ID.'; err.style.display = 'block'; return; }
+
+  btn.innerHTML = '<span class="spinner"></span> Searching…';
+  btn.disabled = true;
+  try {
+    const shipments = await fetchShipments();
+    const s = shipments[id];
+    if (!s) {
+      err.textContent = 'No shipment found with that tracking ID. Please check and try again.';
+      err.style.display = 'block';
+      document.getElementById('resultArea').classList.remove('show');
+      document.getElementById('emptyState').style.display = 'block';
+    } else {
+      renderResult(s);
+    }
+  } catch(e) {
+    err.textContent = 'Could not reach tracking service. Please try again shortly.';
+    err.style.display = 'block';
+  }
+  btn.innerHTML = 'Track';
+  btn.disabled = false;
+}
+
+function renderResult(s) {
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('resultArea').classList.add('show');
+
+  setText('r_id', s.id);
+  const pill = document.getElementById('r_statusPill');
+  pill.textContent = s.status;
+  pill.className = 'status-pill ' + statusClass(s.status);
+
+  setText('r_origin', s.origin);
+  setText('r_destination', s.destination);
+  setText('r_receiver', s.receiverName);
+  setText('r_goods', s.goods);
+  setText('r_service', s.service);
+  setText('r_weight', s.weight);
+  setText('r_dateShipped', fmtDateOnly(s.dateShipped));
+  setText('r_eta', fmtDateOnly(s.eta));
+
+  document.getElementById('r_timeline').innerHTML = renderTimelineHtml(s);
+
+  const notesCard = document.getElementById('r_notesCard');
+  const lastNote = (s.history || []).slice().reverse().find(h => h.note)?.note;
+  if (lastNote) {
+    document.getElementById('r_notes').textContent = lastNote;
+    notesCard.style.display = 'block';
+  } else {
+    notesCard.style.display = 'none';
+  }
+}
+
+function renderTimelineHtml(s) {
+  const curIdx = STAGES.indexOf(s.status);
+  const stageTimes = {};
+  (s.history || []).forEach(h => {
+    if (STAGES.includes(h.status)) stageTimes[h.status] = h.time;
+  });
+  if (!stageTimes['Shipment Created']) stageTimes['Shipment Created'] = s.created;
+
+  return STAGES.map((stage, i) => {
+    const done = curIdx >= 0 && i <= curIdx;
+    const isCurrent = i === curIdx;
+    const time = stageTimes[stage];
+    return `<div class="tl-item ${done ? 'done' : ''} ${isCurrent ? 'current' : ''}">
+      <div class="tl-check">${done ? '✔' : ''}</div>
+      <div class="tl-body">
+        <div class="tl-label">${esc(stage)}</div>
+        ${time ? `<div class="tl-time">${fmtDate(time)}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('trackInput').addEventListener('keydown', e => { if (e.key === 'Enter') lookupShipment(); });
+
+// Auto-lookup if ?id= is present in the URL
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  if (id) {
+    document.getElementById('trackInput').value = id;
+    lookupShipment();
+  }
+})();
+</script>
+</body>
+</html>
