@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Track Your Shipment — Swift Express Delivery Company</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink-dark:#0A1F3D;
@@ -106,197 +106,190 @@ main{max-width:760px;margin:0 auto;padding:30px 18px 60px;}
 footer{text-align:center;padding:24px;font-size:0.78rem;color:var(--slate);}
 
 /* ═══════════════════════════════════════════
-   LUXURY SPLASH SCREEN
+   PRELOAD — LOGISTICS SCAN SEQUENCE
 ═══════════════════════════════════════════ */
+:root{
+  --void:#060B14;
+  --grid-line:rgba(148,182,224,0.07);
+  --signal:#29D3FF;
+  --signal-dim:rgba(41,211,255,0.16);
+  --amber:#FFA53D;
+  --paper:#EAF3FF;
+  --muted:#5E7DA3;
+  --ok:#34D399;
+}
 #splash{
   position:fixed;inset:0;z-index:99999;
-  background:linear-gradient(160deg,#020c1b 0%,#041628 30%,#062448 60%,#030f22 100%);
+  background:radial-gradient(ellipse at 50% 0%, #0B1A2E 0%, var(--void) 60%);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   overflow:hidden;
-  transition:opacity 0.9s cubic-bezier(.77,0,.18,1),transform 0.9s cubic-bezier(.77,0,.18,1);
+  transition:opacity .7s cubic-bezier(.65,0,.35,1),transform .7s cubic-bezier(.65,0,.35,1);
 }
-#splash.dismiss{opacity:0;transform:scale(1.06);pointer-events:none;}
-#splash-stars{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
-.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) ease-in-out infinite var(--delay,0s);}
-@keyframes twinkle{0%,100%{opacity:0.05;transform:scale(1);}50%{opacity:var(--op,.8);transform:scale(1.4);}}
-#splash-headline{
-  position:relative;z-index:2;text-align:center;padding:0 28px;margin-bottom:44px;
-  animation:headFadeIn 1.2s cubic-bezier(.22,1,.36,1) forwards;opacity:0;
+#splash.dismiss{opacity:0;transform:scale(1.03);pointer-events:none;}
+
+#splash-grid{position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(var(--grid-line) 1px, transparent 1px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(ellipse at 50% 45%, #000 40%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 45%, #000 40%, transparent 78%);
 }
-@keyframes headFadeIn{0%{opacity:0;transform:translateY(-28px) scale(0.95);}100%{opacity:1;transform:translateY(0) scale(1);}}
-#splash-headline .thank{
-  font-family:'Playfair Display',serif;font-size:clamp(1.15rem,3.8vw,2rem);font-weight:900;
-  letter-spacing:0.03em;line-height:1.25;color:#fff;
-  text-shadow:none;
-}
-#splash-headline .tagline{
-  margin-top:14px;font-family:'Cormorant Garamond',serif;font-size:clamp(0.82rem,2.2vw,1.08rem);
-  font-weight:600;color:rgba(255,215,0,0.82);letter-spacing:0.05em;line-height:1.6;
-  text-shadow:none;
-}
-.gold-divider{width:200px;height:1.5px;margin:14px auto 0;
-  background:linear-gradient(90deg,transparent,#d4af37,#ffe066,#d4af37,transparent);
-  border-radius:2px;box-shadow:0 0 14px rgba(212,175,55,0.45);}
-#splash-center{
-  position:relative;z-index:2;display:flex;align-items:center;justify-content:center;
-  width:260px;height:260px;
-  animation:centerPop 1s cubic-bezier(.22,1,.36,1) 0.3s forwards;opacity:0;
-}
-@keyframes centerPop{0%{opacity:0;transform:scale(0.5);}100%{opacity:1;transform:scale(1);}}
-#ring-outer{position:absolute;inset:0;animation:spinCW 18s linear infinite;}
-#ring-arc{position:absolute;inset:40px;animation:spinCW 2.4s linear infinite;}
-@keyframes spinCW{to{transform:rotate(360deg);}}
-/* Halo glow behind logo */
-#logo-halo{
-  position:absolute;width:130px;height:130px;border-radius:22px;
-  background:radial-gradient(circle,rgba(14,165,233,0.35) 0%,transparent 72%);
-  animation:haloPulse 2.8s ease-in-out infinite;
-}
-@keyframes haloPulse{
-  0%,100%{transform:scale(1);opacity:0.7;}
-  50%{transform:scale(1.18);opacity:1;}
-}
-/* Logo wrapper — spins slowly */
-#logo-spin-wrap{
-  position:absolute;
-  animation:logoSpin 8s ease-in-out infinite;
-}
-@keyframes logoSpin{
-  0%{transform:rotate(-4deg);}
-  25%{transform:rotate(4deg);}
-  50%{transform:rotate(-4deg);}
-  75%{transform:rotate(4deg);}
-  100%{transform:rotate(-4deg);}
-}
-#logo-core{
-  width:118px;height:118px;border-radius:22px;
-  background:linear-gradient(145deg,#062040,#0D2B52,#1A3F72);
-  border:2px solid rgba(14,165,233,0.55);
-  box-shadow:
-    0 0 0 4px rgba(14,165,233,0.18),
-    0 0 40px rgba(14,165,233,0.6),
-    0 0 80px rgba(14,165,233,0.25),
-    inset 0 1px 0 rgba(255,255,255,0.12);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  animation:corePulse 2.8s ease-in-out infinite;
-}
+#splash-arc{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;}
+
+.tele{position:absolute;font-family:'JetBrains Mono',monospace;font-size:.66rem;
+  letter-spacing:.08em;color:var(--muted);z-index:2;line-height:1.5;}
+.tele b{color:var(--signal);font-weight:600;}
+.tele.tl{top:22px;left:24px;}
+.tele.tr{top:22px;right:24px;text-align:right;}
+.tele.bl{bottom:22px;left:24px;}
+.tele.br{bottom:22px;right:24px;text-align:right;}
+
+#splash-center{position:relative;z-index:2;width:216px;height:216px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:30px;
+  animation:centerIn .8s cubic-bezier(.22,1,.36,1) forwards;opacity:0;transform:scale(.92);}
+@keyframes centerIn{to{opacity:1;transform:scale(1);}}
+
+.radar-ring{position:absolute;border-radius:50%;border:1px solid var(--grid-line);}
+.radar-ring.r1{inset:0;}
+.radar-ring.r2{inset:24px;}
+.radar-ring.r3{inset:48px;border-style:dashed;border-color:rgba(148,182,224,0.12);}
+
+#radar-sweep{position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  animation:sweepRotate 3.2s linear infinite;}
+#radar-sweep::before{content:'';position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg, var(--signal-dim) 0deg, transparent 55deg, transparent 360deg);}
+@keyframes sweepRotate{to{transform:rotate(360deg);}}
+
+.radar-tick{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--signal);
+  box-shadow:0 0 6px var(--signal);animation:tickPing 2.4s ease-in-out infinite;}
+.radar-tick.t1{top:30%;left:68%;animation-delay:.3s;}
+.radar-tick.t2{top:65%;left:28%;animation-delay:1.1s;}
+.radar-tick.t3{top:22%;left:35%;animation-delay:1.8s;}
+@keyframes tickPing{0%,100%{opacity:0;transform:scale(.4);}50%{opacity:1;transform:scale(1.3);}}
+
+#logo-core{position:relative;z-index:2;width:96px;height:96px;border-radius:18px;
+  background:linear-gradient(150deg,#0A1830,#0F2440);
+  border:1px solid rgba(41,211,255,0.4);
+  box-shadow:0 0 0 1px rgba(41,211,255,0.08),0 0 34px rgba(41,211,255,0.28),inset 0 1px 0 rgba(255,255,255,.06);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  animation:corePulse 2.6s ease-in-out infinite;}
 @keyframes corePulse{
-  0%,100%{box-shadow:0 0 0 4px rgba(14,165,233,0.18),0 0 40px rgba(14,165,233,0.6),0 0 80px rgba(14,165,233,0.25),inset 0 1px 0 rgba(255,255,255,0.12);}
-  50%{box-shadow:0 0 0 8px rgba(14,165,233,0.1),0 0 60px rgba(14,165,233,0.85),0 0 120px rgba(14,165,233,0.38),inset 0 1px 0 rgba(255,255,255,0.18);}
+  0%,100%{box-shadow:0 0 0 1px rgba(41,211,255,0.08),0 0 34px rgba(41,211,255,0.28),inset 0 1px 0 rgba(255,255,255,.06);}
+  50%{box-shadow:0 0 0 1px rgba(41,211,255,0.14),0 0 52px rgba(41,211,255,0.44),inset 0 1px 0 rgba(255,255,255,.1);}
 }
-#logo-core .se-big{
-  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2.6rem;
-  color:#fff;letter-spacing:-0.04em;line-height:1;
-}
-#logo-core .co-name{
-  font-family:'Space Grotesk',sans-serif;font-size:0.48rem;letter-spacing:0.2em;
-  text-transform:uppercase;color:rgba(14,165,233,0.85);font-weight:600;
-}
-#splash-progress{
-  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
-  width:min(300px,72vw);animation:progFade 0.8s ease 0.8s forwards;opacity:0;
-}
-@keyframes progFade{to{opacity:1;}}
-#splash-progress .prog-label{font-family:'Space Grotesk',sans-serif;font-size:0.66rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.4);text-align:center;margin-bottom:8px;}
-#splash-progress .prog-track{height:2.5px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;}
-#splash-progress .prog-fill{height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,#0EA5E9,#38bdf8,#d4af37);box-shadow:0 0 12px rgba(14,165,233,0.65);transition:width 0.08s linear;}
-#splash-dots{display:flex;gap:10px;margin-top:16px;justify-content:center;}
-.sdot{width:5px;height:5px;border-radius:50%;background:rgba(14,165,233,0.55);animation:dotPulse 1.4s ease-in-out infinite;}
-.sdot:nth-child(2){animation-delay:.22s;}.sdot:nth-child(3){animation-delay:.44s;}
-@keyframes dotPulse{0%,80%,100%{transform:scale(1);opacity:0.45;}40%{transform:scale(1.6);opacity:1;}}
-.corner-orn{position:absolute;width:70px;height:70px;opacity:0.18;}
-.corner-orn.tl{top:16px;left:16px;}.corner-orn.tr{top:16px;right:16px;transform:scaleX(-1);}
-.corner-orn.bl{bottom:16px;left:16px;transform:scaleY(-1);}.corner-orn.br{bottom:16px;right:16px;transform:scale(-1);}
+#logo-core .se{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2.15rem;
+  color:var(--paper);letter-spacing:-.03em;line-height:1;}
+#logo-core .se-sub{font-family:'JetBrains Mono',monospace;font-size:.44rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--signal);font-weight:600;}
+
+#splash-head{position:relative;z-index:2;text-align:center;margin-bottom:22px;padding:0 24px;
+  animation:headIn .8s cubic-bezier(.22,1,.36,1) .15s forwards;opacity:0;transform:translateY(10px);}
+@keyframes headIn{to{opacity:1;transform:translateY(0);}}
+#splash-head .co{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.5rem;
+  color:var(--paper);letter-spacing:.01em;}
+#splash-head .net{margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:.7rem;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--muted);}
+#splash-head .net b{color:var(--signal);font-weight:600;}
+
+/* regional hub flag carousel */
+#hub-scan{position:relative;z-index:2;text-align:center;margin-bottom:22px;
+  animation:manifestIn .6s ease .4s forwards;opacity:0;}
+.hub-label{font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.hub-label b{color:var(--signal);font-weight:600;}
+.hub-flag-wrap{position:relative;height:58px;display:flex;align-items:center;justify-content:center;}
+.hub-flag{position:absolute;font-size:2.9rem;line-height:1;opacity:0;
+  transform:translateY(8px) scale(.9);transition:opacity .4s ease,transform .4s ease;
+  filter:drop-shadow(0 3px 12px rgba(41,211,255,.3));}
+.hub-flag.active{opacity:1;transform:translateY(0) scale(1);}
+.hub-name{margin-top:10px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem;
+  color:var(--paper);letter-spacing:.02em;min-height:1.2em;}
+.hub-dots{display:flex;gap:7px;justify-content:center;margin-top:14px;}
+.hub-dot{width:5px;height:5px;border-radius:50%;background:rgba(148,182,224,0.25);
+  transition:background .3s,transform .3s;}
+.hub-dot.done{background:var(--signal);box-shadow:0 0 6px rgba(41,211,255,.7);}
+.hub-dot.active{background:var(--paper);transform:scale(1.5);}
+
+#manifest{position:relative;z-index:2;width:min(300px,78vw);display:flex;flex-direction:column;gap:2px;
+  animation:manifestIn .6s ease .5s forwards;opacity:0;min-height:96px;}
+@keyframes manifestIn{to{opacity:1;}}
+#manifest .line{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);
+  display:flex;justify-content:space-between;gap:10px;padding:2px 0;opacity:0;
+  transform:translateY(4px);transition:opacity .4s ease,transform .4s ease;}
+#manifest .line.show{opacity:1;transform:translateY(0);}
+#manifest .line .v{color:var(--ok);font-weight:600;}
+#manifest .line.pending .v{color:var(--amber);}
+#live-feed-line{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);
+  display:flex;justify-content:space-between;gap:10px;padding:5px 0 0;margin-top:2px;
+  border-top:1px solid rgba(148,182,224,0.1);width:min(300px,78vw);position:relative;z-index:2;}
+#live-feed-line .v{color:var(--amber);font-weight:600;}
+#live-feed-line.done .v{color:var(--ok);}
+
+#splash-progress{position:relative;z-index:2;width:min(300px,78vw);margin-top:14px;}
+#splash-progress .prog-track{height:2px;background:rgba(148,182,224,0.12);border-radius:2px;overflow:hidden;}
+#splash-progress .prog-fill{height:100%;width:0%;border-radius:2px;
+  background:linear-gradient(90deg,var(--signal),#7ce4ff);box-shadow:0 0 10px rgba(41,211,255,.6);
+  transition:width .08s linear;}
+#splash-progress .prog-row{display:flex;justify-content:space-between;margin-top:8px;
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.1em;color:var(--muted);
+  text-transform:uppercase;}
+#splash-progress .prog-row .pct{color:var(--signal);font-weight:600;}
 
 </style>
 </head>
 <body>
 
 <!-- ═══════════════════════════════════════════
-     LUXURY SPLASH SCREEN
+     PRELOAD — LOGISTICS SCAN SEQUENCE
 ═══════════════════════════════════════════ -->
 <div id="splash">
 
-  <!-- Corner ornaments -->
-  <div class="corner-orn tl"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4 L4 40 M4 4 L40 4" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/><circle cx="4" cy="4" r="3" fill="#d4af37"/><path d="M14 4 L14 14 L4 14" stroke="#d4af37" stroke-width="0.8" opacity="0.5"/></svg></div>
-  <div class="corner-orn tr"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4 L4 40 M4 4 L40 4" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/><circle cx="4" cy="4" r="3" fill="#d4af37"/><path d="M14 4 L14 14 L4 14" stroke="#d4af37" stroke-width="0.8" opacity="0.5"/></svg></div>
-  <div class="corner-orn bl"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4 L4 40 M4 4 L40 4" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/><circle cx="4" cy="4" r="3" fill="#d4af37"/><path d="M14 4 L14 14 L4 14" stroke="#d4af37" stroke-width="0.8" opacity="0.5"/></svg></div>
-  <div class="corner-orn br"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4 L4 40 M4 4 L40 4" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/><circle cx="4" cy="4" r="3" fill="#d4af37"/><path d="M14 4 L14 14 L4 14" stroke="#d4af37" stroke-width="0.8" opacity="0.5"/></svg></div>
+  <div id="splash-grid"></div>
 
-  <!-- Particle stars -->
-  <div id="splash-stars"></div>
+  <svg id="splash-arc" viewBox="0 0 800 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M -20,380 Q 400,80 820,340" stroke="#29D3FF" stroke-width="1" fill="none" stroke-dasharray="2 8" opacity="0.35"/>
+    <circle cx="-20" cy="380" r="3" fill="#29D3FF" opacity="0.6"/>
+    <circle cx="820" cy="340" r="3" fill="#FFA53D" opacity="0.6"/>
+  </svg>
 
-  <!-- Gold horizontal accent lines -->
-  <div class="gold-line" style="top:22%;"></div>
-  <div class="gold-line" style="bottom:22%;"></div>
+  <div class="tele tl">ORIGIN<br><b>LAX &middot; 33.94N</b></div>
+  <div class="tele tr">NETWORK TIME<br><b id="teleTime">--:--:--</b></div>
+  <div class="tele bl">CONNECTION<br><b>SECURE LINK</b></div>
+  <div class="tele br">DESTINATION<br><b>GLOBAL</b></div>
 
-  <!-- 3D Headline Text -->
-  <div id="splash-headline">
-    <div class="thank">Thank You for Choosing<br>Swift Express Delivery Company</div>
-    <div class="gold-divider"></div>
-    <div class="tagline">
-      Your shipment is 100% safe &amp; secure<br>
-      while we are on our way to your destination for delivery
+  <div id="splash-center">
+    <div class="radar-ring r1"></div>
+    <div class="radar-ring r2"></div>
+    <div class="radar-ring r3"></div>
+    <div id="radar-sweep"></div>
+    <div class="radar-tick t1"></div>
+    <div class="radar-tick t2"></div>
+    <div class="radar-tick t3"></div>
+    <div id="logo-core">
+      <div class="se">SE</div>
+      <div class="se-sub">Swift Express</div>
     </div>
   </div>
 
-  <!-- Spinner Assembly — Company Logo Centric -->
-  <div id="splash-center">
+  <div id="splash-head">
+    <div class="co">Swift Express Delivery Company</div>
+    <div class="net">Global Logistics &middot; <b>Tracking Network</b></div>
+  </div>
 
-    <!-- Outer orbit ring with company name text -->
-    <div id="ring-outer">
-      <svg width="260" height="260" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <path id="outerCircle" d="M 130,130 m -118,0 a 118,118 0 1,1 236,0 a 118,118 0 1,1 -236,0"/>
-          <linearGradient id="goldRing" x1="0" y1="0" x2="260" y2="260" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#d4af37"/>
-            <stop offset="50%" stop-color="#ffe066"/>
-            <stop offset="100%" stop-color="#d4af37"/>
-          </linearGradient>
-        </defs>
-        <circle cx="130" cy="130" r="126" stroke="url(#goldRing)" stroke-width="0.8" opacity="0.4"/>
-        <circle cx="130" cy="130" r="118" stroke="rgba(14,165,233,0.3)" stroke-width="1.2" stroke-dasharray="3 7"/>
-        <text font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600" letter-spacing="5" fill="rgba(212,175,55,0.9)">
-          <textPath href="#outerCircle">
-            ✦ SWIFT EXPRESS DELIVERY COMPANY ✦ RELIABLE · FAST · GLOBAL ✦
-          </textPath>
-        </text>
-      </svg>
+  <div id="hub-scan">
+    <div class="hub-label">Scanning Regional Hub <b id="hubIndex">1</b>/<span id="hubTotal">6</span></div>
+    <div class="hub-flag-wrap">
+      <div class="hub-flag" id="hubFlag">&#127472;&#127479;</div>
     </div>
+    <div class="hub-name" id="hubName">South Korea</div>
+    <div class="hub-dots" id="hubDots"></div>
+  </div>
 
-    <!-- Spinning arc ring behind the logo -->
-    <div id="ring-arc">
-      <svg width="180" height="180" viewBox="0 0 180 180" fill="none">
-        <circle cx="90" cy="90" r="82" stroke="rgba(14,165,233,0.15)" stroke-width="6"/>
-        <circle cx="90" cy="90" r="82" stroke="url(#arcGrad)" stroke-width="6"
-          stroke-dasharray="80 200" stroke-linecap="round"/>
-        <defs>
-          <linearGradient id="arcGrad" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#0EA5E9"/>
-            <stop offset="100%" stop-color="#38bdf8"/>
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
+  <div id="manifest"></div>
+  <div id="live-feed-line"><span class="k">&gt; LIVE_FEED</span><span class="v" id="feedStatus">SYNCING</span></div>
 
-    <!-- The Company Logo — large SE badge, spinning slowly -->
-    <div id="logo-spin-wrap">
-      <div id="logo-core">
-        <div class="se-big">SE</div>
-        <div class="co-name">Swift Express</div>
-      </div>
-    </div>
-
-    <!-- Glowing halo behind logo -->
-    <div id="logo-halo"></div>
-
-  </div><!-- /#splash-center -->
-
-  <!-- Progress bar -->
   <div id="splash-progress">
-    <div class="prog-label">Initialising secure tracking portal…</div>
     <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
-    <div id="splash-dots"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div></div>
+    <div class="prog-row"><span>Establishing tracking session</span><span class="pct" id="progPct">0%</span></div>
   </div>
 
 </div><!-- /#splash -->
@@ -501,39 +494,100 @@ document.getElementById('trackInput').addEventListener('keydown', e => { if (e.k
   }
 })();
 
-/* ─── Splash screen logic ─── */
+/* ─── Preload sequence — 15s regional hub scan ─── */
 (function(){
-  // Create stars
-  const starsEl = document.getElementById('splash-stars');
-  for (let i = 0; i < 90; i++) {
-    const s = document.createElement('div');
-    s.className = 'star';
-    const size = Math.random() * 2.5 + 0.8;
-    s.style.cssText = [
-      'width:'+size+'px', 'height:'+size+'px',
-      'left:'+(Math.random()*100)+'%', 'top:'+(Math.random()*100)+'%',
-      '--d:'+(Math.random()*4+2)+'s',
-      '--delay:'+(Math.random()*5)+'s',
-      '--op:'+(Math.random()*0.6+0.3),
-    ].join(';');
-    starsEl.appendChild(s);
+  const HUBS = [
+    { code:'KR', name:'South Korea', flag:'\u{1F1F0}\u{1F1F7}' },
+    { code:'JP', name:'Japan',       flag:'\u{1F1EF}\u{1F1F5}' },
+    { code:'KR', name:'South Korea', flag:'\u{1F1F0}\u{1F1F7}' },
+    { code:'TW', name:'Taiwan',      flag:'\u{1F1F9}\u{1F1FC}' },
+    { code:'CN', name:'China',       flag:'\u{1F1E8}\u{1F1F3}' },
+    { code:'KH', name:'Cambodia',    flag:'\u{1F1F0}\u{1F1ED}' }
+  ];
+  const TOTAL_MS = 15000;
+  const STEP_MS  = TOTAL_MS / HUBS.length;
+
+  const flagEl     = document.getElementById('hubFlag');
+  const nameEl     = document.getElementById('hubName');
+  const idxEl      = document.getElementById('hubIndex');
+  const totalEl    = document.getElementById('hubTotal');
+  const dotsEl     = document.getElementById('hubDots');
+  const manifestEl = document.getElementById('manifest');
+  const feedLine   = document.getElementById('live-feed-line');
+  const feedStatus = document.getElementById('feedStatus');
+  const fill       = document.getElementById('progFill');
+  const pctEl      = document.getElementById('progPct');
+  const splash     = document.getElementById('splash');
+
+  totalEl.textContent = HUBS.length;
+  HUBS.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'hub-dot';
+    d.id = 'hubDot' + i;
+    dotsEl.appendChild(d);
+  });
+
+  function showHub(i){
+    const hub = HUBS[i];
+    flagEl.textContent = hub.flag;
+    flagEl.classList.remove('active');
+    void flagEl.offsetWidth; // restart transition
+    flagEl.classList.add('active');
+    nameEl.textContent = hub.name;
+    idxEl.textContent = i + 1;
+
+    document.querySelectorAll('.hub-dot').forEach((d, di) => {
+      d.classList.toggle('done', di < i);
+      d.classList.toggle('active', di === i);
+    });
+
+    const line = document.createElement('div');
+    line.className = 'line';
+    line.innerHTML = '<span class="k">&gt; ' + hub.code + '_HUB_LINK</span><span class="v">OK</span>';
+    manifestEl.appendChild(line);
+    requestAnimationFrame(() => line.classList.add('show'));
   }
 
-  // Progress bar
-  const fill = document.getElementById('progFill');
-  let pct = 0;
-  const interval = setInterval(() => {
-    pct = Math.min(pct + (Math.random() * 1.4 + 0.3), 100);
-    fill.style.width = pct + '%';
-    if (pct >= 100) clearInterval(interval);
-  }, 60);
+  showHub(0);
+  let hubIdx = 0;
+  const hubInterval = setInterval(() => {
+    hubIdx++;
+    if (hubIdx < HUBS.length) {
+      showHub(hubIdx);
+    } else {
+      clearInterval(hubInterval);
+    }
+  }, STEP_MS);
 
-  // Dismiss after 4.2s
-  setTimeout(() => {
-    const splash = document.getElementById('splash');
-    splash.classList.add('dismiss');
-    setTimeout(() => { splash.style.display = 'none'; }, 950);
-  }, 7000);
+  // Progress bar — exact 15s, tied to wall-clock time
+  const startTime = performance.now();
+  function tickProgress(now){
+    const elapsed = now - startTime;
+    const pct = Math.min(100, (elapsed / TOTAL_MS) * 100);
+    fill.style.width = pct + '%';
+    pctEl.textContent = Math.floor(pct) + '%';
+    if (pct < 100) {
+      requestAnimationFrame(tickProgress);
+    } else {
+      feedStatus.textContent = 'OK';
+      feedLine.classList.add('done');
+      document.querySelectorAll('.hub-dot').forEach(d => d.classList.add('done'));
+      setTimeout(() => {
+        splash.classList.add('dismiss');
+        setTimeout(() => { splash.style.display = 'none'; }, 700);
+      }, 450);
+    }
+  }
+  requestAnimationFrame(tickProgress);
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function teleTick(){
+    const now = new Date();
+    const el = document.getElementById('teleTime');
+    if (el) el.textContent = pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds());
+  }
+  teleTick();
+  setInterval(teleTick, 1000);
 })();
 
 /* ─── Live clock ─── */
