@@ -24,17 +24,51 @@
 body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--text);line-height:1.5;min-height:100vh;}
 h1,h2,h3{font-family:'Space Grotesk',sans-serif;}
 
-header{background:linear-gradient(120deg,var(--ink-dark),var(--ink-mid));color:#fff;padding:20px 22px;}
-.header-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;}
-.header-clock{margin-left:auto;text-align:right;flex-shrink:0;}
+header{background:linear-gradient(120deg,var(--ink-dark),var(--ink-mid));color:#fff;padding:20px 22px;
+  opacity:0;visibility:hidden;transition:opacity .5s ease;}
+header.revealed{opacity:1;visibility:visible;}
+.header-inner{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px;}
+.header-top-row{display:flex;align-items:center;gap:12px;}
+.header-titles{min-width:0;flex:1;}
+.header-titles .name{display:block;}
+.header-titles .tag{margin-top:2px;display:block;}
+.header-clock{margin-left:auto;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;
+  background:rgba(255,255,255,0.10);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border:1px solid rgba(255,255,255,0.22);
+  border-radius:12px;padding:8px 14px;text-align:right;
+  box-shadow:0 6px 18px rgba(4,12,28,0.25), inset 0 1px 0 rgba(255,255,255,0.16);}
 .clock-time{font-family:'JetBrains Mono',monospace;font-size:1.15rem;font-weight:500;color:#fff;letter-spacing:0.04em;line-height:1;}
 .clock-date{font-size:0.7rem;color:rgba(255,255,255,0.55);letter-spacing:0.06em;margin-top:4px;}
 .mark{width:42px;height:42px;border-radius:10px;flex-shrink:0;
   background:linear-gradient(135deg,var(--sky-accent),var(--ink));
   display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.95rem;
   border:2px solid rgba(255,255,255,0.25);}
-header .name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;}
-header .tag{font-size:0.78rem;color:rgba(255,255,255,0.6);}
+header .name{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.1rem;
+  text-transform:uppercase;letter-spacing:0.01em;}
+header .name .accent{color:var(--sky-accent);}
+header .tag{font-size:0.7rem;color:rgba(255,255,255,0.62);text-transform:uppercase;letter-spacing:0.1em;margin-top:2px;}
+
+/* ─── Glassmorphism header action buttons (Main / Language) ─── */
+.header-actions-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.glass-btn{display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.10);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border:1px solid rgba(255,255,255,0.22);
+  border-radius:12px;padding:9px 15px;
+  color:#fff;font-family:'Inter',sans-serif;font-size:0.82rem;font-weight:600;
+  text-decoration:none;cursor:pointer;
+  box-shadow:0 6px 18px rgba(4,12,28,0.25), inset 0 1px 0 rgba(255,255,255,0.16);
+  transition:background .15s,transform .15s,box-shadow .15s;}
+.glass-btn:hover{background:rgba(255,255,255,0.18);transform:translateY(-1px);
+  box-shadow:0 8px 22px rgba(4,12,28,0.3), inset 0 1px 0 rgba(255,255,255,0.2);}
+.glass-btn .gb-icon{font-size:1rem;line-height:1;}
+.glass-btn .flag{font-size:1.05rem;line-height:1;}
+.glass-btn .chev{font-size:0.6rem;opacity:0.75;margin-left:-2px;}
+
 
 main{max-width:760px;margin:0 auto;padding:30px 18px 60px;}
 
@@ -104,6 +138,27 @@ main{max-width:760px;margin:0 auto;padding:30px 18px 60px;}
 .empty-state .icon{font-size:2.6rem;margin-bottom:14px;}
 
 footer{text-align:center;padding:24px;font-size:0.78rem;color:var(--slate);}
+
+/* ─── Language switcher ─── */
+.lang-overlay{position:fixed;inset:0;background:rgba(10,20,40,0.35);z-index:9998;display:none;
+  align-items:flex-start;justify-content:center;padding:80px 16px 16px;}
+.lang-overlay.open{display:flex;}
+.lang-panel{background:#fff;border-radius:16px;width:100%;max-width:340px;overflow:hidden;
+  box-shadow:0 20px 50px rgba(10,30,60,0.25);border:1px solid var(--border);
+  max-height:80vh;overflow-y:auto;}
+.lang-panel-head{padding:16px 18px 12px;border-bottom:1px solid var(--sky-light);
+  font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--ink-dark);font-size:1rem;}
+.lang-row{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;
+  transition:background .12s;}
+.lang-row:nth-child(even){background:var(--off-white);}
+.lang-row:hover{background:var(--sky-light);}
+.lang-row.selected{background:var(--sky-light);}
+.lang-row .flag{font-size:1.6rem;line-height:1;flex-shrink:0;}
+.lang-row .names{display:flex;flex-direction:column;}
+.lang-row .en-name{font-weight:700;color:var(--ink-dark);font-size:0.98rem;}
+.lang-row .native-name{color:var(--slate);font-size:0.85rem;margin-top:1px;}
+.lang-row .check{margin-left:auto;color:var(--sky-accent);font-weight:700;font-size:1.1rem;visibility:hidden;}
+.lang-row.selected .check{visibility:visible;}
 
 /* ═══════════════════════════════════════════
    PRELOAD — LOGISTICS SCAN SEQUENCE
@@ -233,7 +288,6 @@ footer{text-align:center;padding:24px;font-size:0.78rem;color:var(--slate);}
   font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.1em;color:var(--muted);
   text-transform:uppercase;}
 #splash-progress .prog-row .pct{color:var(--signal);font-weight:600;}
-
 </style>
 </head>
 <body>
@@ -294,24 +348,45 @@ footer{text-align:center;padding:24px;font-size:0.78rem;color:var(--slate);}
 
 </div><!-- /#splash -->
 
-<header>
+<header id="siteHeader">
   <div class="header-inner">
-    <span class="mark">SE</span>
-    <div>
-      <div class="name">Swift Express Delivery Company</div>
-      <div class="tag">Reliable · Fast · Global</div>
+    <div class="header-top-row">
+      <span class="mark">SE</span>
+      <div class="header-titles">
+        <div class="name" id="i_headerName">Swift Express Delivery Company</div>
+        <div class="tag" id="i_headerTag">Reliable · Fast · Global</div>
+      </div>
     </div>
-    <div class="header-clock">
-      <div class="clock-time" id="liveClock">00:00:00</div>
-      <div class="clock-date" id="liveDate">—</div>
+    <div class="header-actions-row">
+      <div class="header-actions">
+        <a class="glass-btn main-btn" href="https://swift-express.github.io/Delivery-Company/" target="_blank" rel="noopener noreferrer">
+          <span class="gb-icon">🏠</span><span id="i_mainBtn">Main</span>
+        </a>
+        <button class="glass-btn lang-btn" id="langBtn" onclick="toggleLangPanel()">
+          <span class="flag" id="langBtnFlag">🇬🇧</span>
+          <span id="langBtnCode">EN</span>
+          <span class="chev">▾</span>
+        </button>
+      </div>
+      <div class="header-clock">
+        <div class="clock-time" id="liveClock">00:00:00</div>
+        <div class="clock-date" id="liveDate">—</div>
+      </div>
     </div>
   </div>
 </header>
 
+<div class="lang-overlay" id="langOverlay" onclick="if(event.target===this) toggleLangPanel(false)">
+  <div class="lang-panel">
+    <div class="lang-panel-head" id="langPanelHead">Select Language</div>
+    <div id="langList"></div>
+  </div>
+</div>
+
 <main>
   <div class="search-card">
-    <h1>Track Your Shipment</h1>
-    <div class="sub">Enter your tracking ID below — e.g. SWEX-2026-48213</div>
+    <h1 id="i_searchTitle">Track Your Shipment</h1>
+    <div class="sub" id="i_searchSub">Enter your tracking ID below — e.g. SWEX-2026-48213</div>
     <div class="search-row">
       <input type="text" id="trackInput" placeholder="Enter tracking ID">
       <button class="btn" id="trackBtn" onclick="lookupShipment()">Track</button>
@@ -322,43 +397,43 @@ footer{text-align:center;padding:24px;font-size:0.78rem;color:var(--slate);}
   <div class="result" id="resultArea">
     <div class="summary-card">
       <div class="summary-top">
-        <div class="summary-id"><span class="lbl">Tracking ID</span><span id="r_id">—</span></div>
+        <div class="summary-id"><span class="lbl" id="i_trackingIdLbl">Tracking ID</span><span id="r_id">—</span></div>
         <span class="status-pill" id="r_statusPill">—</span>
       </div>
       <div class="route-row">
-        <div class="route-pt"><div class="lbl">From</div><div class="val" id="r_origin">—</div></div>
+        <div class="route-pt"><div class="lbl" id="i_fromLbl">From</div><div class="val" id="r_origin">—</div></div>
         <div class="route-arrow">→</div>
-        <div class="route-pt"><div class="lbl">To</div><div class="val" id="r_destination">—</div></div>
+        <div class="route-pt"><div class="lbl" id="i_toLbl">To</div><div class="val" id="r_destination">—</div></div>
       </div>
       <div class="info-grid">
-        <div class="info-item"><div class="k">Receiver</div><div class="v" id="r_receiver">—</div></div>
-        <div class="info-item"><div class="k">Goods</div><div class="v" id="r_goods">—</div></div>
-        <div class="info-item"><div class="k">Service</div><div class="v" id="r_service">—</div></div>
-        <div class="info-item"><div class="k">Weight</div><div class="v" id="r_weight">—</div></div>
-        <div class="info-item"><div class="k">Date Shipped</div><div class="v" id="r_dateShipped">—</div></div>
-        <div class="info-item"><div class="k">Expected Delivery</div><div class="v" id="r_eta">—</div></div>
+        <div class="info-item"><div class="k" id="i_receiverLbl">Receiver</div><div class="v" id="r_receiver">—</div></div>
+        <div class="info-item"><div class="k" id="i_goodsLbl">Goods</div><div class="v" id="r_goods">—</div></div>
+        <div class="info-item"><div class="k" id="i_serviceLbl">Service</div><div class="v" id="r_service">—</div></div>
+        <div class="info-item"><div class="k" id="i_weightLbl">Weight</div><div class="v" id="r_weight">—</div></div>
+        <div class="info-item"><div class="k" id="i_dateShippedLbl">Date Shipped</div><div class="v" id="r_dateShipped">—</div></div>
+        <div class="info-item"><div class="k" id="i_etaLbl">Expected Delivery</div><div class="v" id="r_eta">—</div></div>
       </div>
     </div>
 
     <div class="timeline-card">
-      <h2>Tracking Timeline</h2>
-      <div class="tl-sub">Customer sees</div>
+      <h2 id="i_timelineTitle">Tracking Timeline</h2>
+      <div class="tl-sub" id="i_timelineSub">Customer sees</div>
       <div id="r_timeline"></div>
     </div>
 
     <div class="notes-card" id="r_notesCard" style="display:none;">
-      <b>Note from courier:</b> <span id="r_notes"></span>
+      <b id="i_notesLbl">Note from courier:</b> <span id="r_notes"></span>
     </div>
   </div>
 
   <div class="empty-state" id="emptyState">
     <div class="icon">📦</div>
-    <div>Enter a tracking ID above to see your shipment's live status.</div>
+    <div id="i_emptyState">Enter a tracking ID above to see your shipment's live status.</div>
   </div>
 </main>
 
 <footer>
-  Swift Express Delivery Company · 506 S Spring St #13308, Los Angeles, CA 90013, USA · info.guaranteeshipping@gmail.com
+  <span id="i_footerName">Swift Express Delivery Company</span> · 506 S Spring St #13308, Los Angeles, CA 90013, USA · expressdeliveryltd6@gmail.com.com
 </footer>
 
 <script>
@@ -366,8 +441,191 @@ const JSONBIN_BIN_ID   = '6a44837dda38895dfe195c05';
 const JSONBIN_ACCESS_KEY = '$2a$10$QimqVDYkV86amG4g1nii..4alrC.gyKE/xmbC7YGSddHMQD.OZpz2';
 const JSONBIN_BASE     = 'https://api.jsonbin.io/v3/b/' + JSONBIN_BIN_ID;
 
+// Canonical English status/stage keys — used to match data from the backend.
 const STAGES = ['Shipment Created','Picked Up','Warehouse','Airport','Customs',
   'Destination Country','Local Distribution','Out for Delivery','Delivered'];
+
+/* ─── Language switcher ─── */
+const LANGS = [
+  { code:'en',    flag:'🇬🇧', name:'English',  native:'English' },
+  { code:'es',    flag:'🇪🇸', name:'Spanish',  native:'Español' },
+  { code:'ja',    flag:'🇯🇵', name:'Japanese', native:'日本語' },
+  { code:'ko',    flag:'🇰🇷', name:'Korean',   native:'한국어' },
+  { code:'zh-TW', flag:'🇹🇼', name:'Taiwan',   native:'繁體中文' },
+  { code:'zh-CN', flag:'🇨🇳', name:'China',    native:'简体中文' },
+  { code:'km',    flag:'🇰🇭', name:'Cambodia', native:'ខ្មែរ' }
+];
+
+const I18N = {
+  en: {
+    panelHead:'Select Language', headerName:'Swift Express Delivery Company', headerTag:'✈️ Always at your service 🚚', mainBtn:'Main',
+    searchTitle:'Track Your Shipment', searchSub:'Enter your tracking ID below — e.g. SWEX-2026-48213',
+    inputPlaceholder:'Enter tracking ID', trackBtn:'Track', trackBtnLoading:'Searching…',
+    errEmpty:'Please enter a tracking ID.', errNotFound:'No shipment found with that tracking ID. Please check and try again.',
+    errNetwork:'Could not reach tracking service. Please try again shortly.',
+    trackingIdLbl:'Tracking ID', fromLbl:'From', toLbl:'To', receiverLbl:'Receiver', goodsLbl:'Goods',
+    serviceLbl:'Service', weightLbl:'Weight', dateShippedLbl:'Date Shipped', etaLbl:'Expected Delivery',
+    timelineTitle:'Tracking Timeline', timelineSub:'Customer sees', notesLbl:'Note from courier:',
+    emptyState:"Enter a tracking ID above to see your shipment's live status.", footerName:'Swift Express Delivery Company',
+    stages:['Shipment Created','Picked Up','Warehouse','Airport','Customs','Destination Country','Local Distribution','Out for Delivery','Delivered']
+  },
+  es: {
+    panelHead:'Seleccionar idioma', headerName:'Swift Express Delivery Company', headerTag:'✈️ Siempre a tu servicio 🚚', mainBtn:'Principal',
+    searchTitle:'Rastrea tu envío', searchSub:'Ingresa tu número de seguimiento — ej. SWEX-2026-48213',
+    inputPlaceholder:'Número de seguimiento', trackBtn:'Rastrear', trackBtnLoading:'Buscando…',
+    errEmpty:'Por favor ingresa un número de seguimiento.', errNotFound:'No se encontró ningún envío con ese número. Verifica e inténtalo de nuevo.',
+    errNetwork:'No se pudo conectar con el servicio de rastreo. Inténtalo de nuevo en breve.',
+    trackingIdLbl:'N.º de seguimiento', fromLbl:'Origen', toLbl:'Destino', receiverLbl:'Destinatario', goodsLbl:'Mercancía',
+    serviceLbl:'Servicio', weightLbl:'Peso', dateShippedLbl:'Fecha de envío', etaLbl:'Entrega estimada',
+    timelineTitle:'Línea de tiempo', timelineSub:'Lo que ve el cliente', notesLbl:'Nota del mensajero:',
+    emptyState:'Ingresa un número de seguimiento arriba para ver el estado de tu envío.', footerName:'Swift Express Delivery Company',
+    stages:['Envío creado','Recogido','Almacén','Aeropuerto','Aduana','País de destino','Distribución local','En reparto','Entregado']
+  },
+  ja: {
+    panelHead:'言語を選択', headerName:'Swift Express Delivery Company', headerTag:'✈️ いつでも対応します 🚚', mainBtn:'メイン',
+    searchTitle:'荷物を追跡', searchSub:'追跡番号を入力してください — 例：SWEX-2026-48213',
+    inputPlaceholder:'追跡番号を入力', trackBtn:'追跡', trackBtnLoading:'検索中…',
+    errEmpty:'追跡番号を入力してください。', errNotFound:'その追跡番号の荷物は見つかりませんでした。確認してもう一度お試しください。',
+    errNetwork:'追跡サービスに接続できませんでした。しばらくしてから再度お試しください。',
+    trackingIdLbl:'追跡番号', fromLbl:'発送元', toLbl:'届け先', receiverLbl:'受取人', goodsLbl:'品目',
+    serviceLbl:'サービス', weightLbl:'重量', dateShippedLbl:'発送日', etaLbl:'到着予定日',
+    timelineTitle:'追跡タイムライン', timelineSub:'お客様に表示される内容', notesLbl:'配達員からのメモ：',
+    emptyState:'上に追跡番号を入力すると、荷物の状況が表示されます。', footerName:'Swift Express Delivery Company',
+    stages:['注文作成','集荷完了','倉庫','空港','税関','到着国','地域配送','配達中','配達完了']
+  },
+  ko: {
+    panelHead:'언어 선택', headerName:'Swift Express Delivery Company', headerTag:'✈️ 언제나 서비스합니다 🚚', mainBtn:'메인',
+    searchTitle:'배송 조회', searchSub:'추적 번호를 입력하세요 — 예: SWEX-2026-48213',
+    inputPlaceholder:'추적 번호 입력', trackBtn:'조회', trackBtnLoading:'검색 중…',
+    errEmpty:'추적 번호를 입력해 주세요.', errNotFound:'해당 추적 번호의 배송을 찾을 수 없습니다. 확인 후 다시 시도해 주세요.',
+    errNetwork:'추적 서비스에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.',
+    trackingIdLbl:'추적 번호', fromLbl:'출발지', toLbl:'도착지', receiverLbl:'수취인', goodsLbl:'품목',
+    serviceLbl:'서비스', weightLbl:'중량', dateShippedLbl:'발송일', etaLbl:'예상 도착일',
+    timelineTitle:'배송 타임라인', timelineSub:'고객에게 표시되는 내용', notesLbl:'배송기사 메모:',
+    emptyState:'위에 추적 번호를 입력하면 실시간 배송 상태를 확인할 수 있습니다.', footerName:'Swift Express Delivery Company',
+    stages:['주문 생성','픽업 완료','창고','공항','세관','도착 국가','지역 배송','배송 중','배송 완료']
+  },
+  'zh-TW': {
+    panelHead:'選擇語言', headerName:'Swift Express Delivery Company', headerTag:'✈️ 隨時為您服務 🚚', mainBtn:'主頁',
+    searchTitle:'追蹤您的包裹', searchSub:'請輸入追蹤編號 — 例如 SWEX-2026-48213',
+    inputPlaceholder:'輸入追蹤編號', trackBtn:'追蹤', trackBtnLoading:'搜尋中…',
+    errEmpty:'請輸入追蹤編號。', errNotFound:'找不到該追蹤編號的包裹，請確認後再試一次。',
+    errNetwork:'無法連接追蹤服務，請稍後再試。',
+    trackingIdLbl:'追蹤編號', fromLbl:'寄件地', toLbl:'目的地', receiverLbl:'收件人', goodsLbl:'貨物',
+    serviceLbl:'服務類型', weightLbl:'重量', dateShippedLbl:'寄出日期', etaLbl:'預計送達日期',
+    timelineTitle:'追蹤時間軸', timelineSub:'客戶看到的內容', notesLbl:'快遞員備註：',
+    emptyState:'請於上方輸入追蹤編號以查看包裹即時狀態。', footerName:'Swift Express Delivery Company',
+    stages:['已建立訂單','已取件','倉庫','機場','海關','抵達國家','當地配送','配送中','已送達']
+  },
+  'zh-CN': {
+    panelHead:'选择语言', headerName:'Swift Express Delivery Company', headerTag:'✈️ 随时为您服务 🚚', mainBtn:'主页',
+    searchTitle:'追踪您的包裹', searchSub:'请输入追踪编号 — 例如 SWEX-2026-48213',
+    inputPlaceholder:'输入追踪编号', trackBtn:'追踪', trackBtnLoading:'搜索中…',
+    errEmpty:'请输入追踪编号。', errNotFound:'未找到该追踪编号的包裹，请核实后重试。',
+    errNetwork:'无法连接追踪服务，请稍后再试。',
+    trackingIdLbl:'追踪编号', fromLbl:'寄件地', toLbl:'目的地', receiverLbl:'收件人', goodsLbl:'货物',
+    serviceLbl:'服务类型', weightLbl:'重量', dateShippedLbl:'寄出日期', etaLbl:'预计送达日期',
+    timelineTitle:'追踪时间线', timelineSub:'客户看到的内容', notesLbl:'快递员备注：',
+    emptyState:'请在上方输入追踪编号以查看包裹实时状态。', footerName:'Swift Express Delivery Company',
+    stages:['已建立订单','已取件','仓库','机场','海关','抵达国家','本地配送','派送中','已送达']
+  },
+  km: {
+    panelHead:'ជ្រើសរើសភាសា', headerName:'Swift Express Delivery Company', headerTag:'✈️ បម្រើអ្នកគ្រប់ពេល 🚚', mainBtn:'គេហទំព័រ',
+    searchTitle:'តាមដានការដឹកជញ្ជូនរបស់អ្នក', searchSub:'បញ្ចូលលេខតាមដានរបស់អ្នកខាងក្រោម — ឧ. SWEX-2026-48213',
+    inputPlaceholder:'បញ្ចូលលេខតាមដាន', trackBtn:'តាមដាន', trackBtnLoading:'កំពុងស្វែងរក…',
+    errEmpty:'សូមបញ្ចូលលេខតាមដាន។', errNotFound:'រកមិនឃើញការដឹកជញ្ជូនជាមួយលេខតាមដាននេះទេ។ សូមពិនិត្យ ហើយសាកល្បងម្ដងទៀត។',
+    errNetwork:'មិនអាចភ្ជាប់ទៅសេវាកម្មតាមដានបានទេ។ សូមសាកល្បងម្ដងទៀតក្នុងពេលឆាប់ៗនេះ។',
+    trackingIdLbl:'លេខតាមដាន', fromLbl:'ពី', toLbl:'ទៅ', receiverLbl:'អ្នកទទួល', goodsLbl:'ទំនិញ',
+    serviceLbl:'សេវាកម្ម', weightLbl:'ទម្ងន់', dateShippedLbl:'កាលបរិច្ឆេទដឹកជញ្ជូន', etaLbl:'ថ្ងៃដឹកជញ្ជូនប៉ាន់ស្មាន',
+    timelineTitle:'ពេលវេលានៃការតាមដាន', timelineSub:'អ្វីដែលអតិថិជនឃើញ', notesLbl:'កំណត់ចំណាំពីអ្នកដឹកជញ្ជូន៖',
+    emptyState:'បញ្ចូលលេខតាមដានខាងលើដើម្បីមើលស្ថានភាពការដឹកជញ្ជូនរបស់អ្នកបច្ចុប្បន្ន។', footerName:'Swift Express Delivery Company',
+    stages:['បង្កើតការដឹកជញ្ជូន','បានទទួល','ឃ្លាំង','អាកាសយានដ្ឋាន','គយ','ប្រទេសទិសដៅ','ការចែកចាយក្នុងស្រុក','កំពុងដឹកជញ្ជូន','បានដឹកជញ្ជូនរួច']
+  }
+};
+
+const COOKIE_NAME = 'swex_lang';
+let currentLang = 'en';
+let currentShipmentData = null;
+
+function setCookie(name, value, days) {
+  const d = new Date();
+  d.setTime(d.getTime() + days * 24 * 60 * 60 * 1000);
+  document.cookie = name + '=' + encodeURIComponent(value) + ';expires=' + d.toUTCString() + ';path=/;SameSite=Lax';
+}
+function getCookie(name) {
+  const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+function buildLangList() {
+  const list = document.getElementById('langList');
+  list.innerHTML = LANGS.map(l => `
+    <div class="lang-row ${l.code === currentLang ? 'selected' : ''}" onclick="selectLanguage('${l.code}')">
+      <span class="flag">${l.flag}</span>
+      <div class="names">
+        <span class="en-name">${l.name}</span>
+        <span class="native-name">${l.native}</span>
+      </div>
+      <span class="check">✓</span>
+    </div>`).join('');
+}
+
+function toggleLangPanel(force) {
+  const overlay = document.getElementById('langOverlay');
+  const shouldOpen = typeof force === 'boolean' ? force : !overlay.classList.contains('open');
+  if (shouldOpen) buildLangList();
+  overlay.classList.toggle('open', shouldOpen);
+}
+
+function selectLanguage(code) {
+  applyLanguage(code);
+  setCookie(COOKIE_NAME, code, 365);
+  toggleLangPanel(false);
+}
+
+function applyLanguage(code) {
+  const t = I18N[code] || I18N.en;
+  const lang = LANGS.find(l => l.code === code) || LANGS[0];
+  currentLang = lang.code;
+
+  document.getElementById('langBtnFlag').textContent = lang.flag;
+  document.getElementById('langBtnCode').textContent = lang.code.split('-')[0].toUpperCase();
+  document.getElementById('langPanelHead').textContent = t.panelHead;
+
+  document.getElementById('i_headerName').innerHTML = esc(t.headerName).replace('Express', '<span class="accent">Express</span>');
+  document.getElementById('i_headerTag').textContent = t.headerTag;
+  document.getElementById('i_mainBtn').textContent = t.mainBtn;
+  document.getElementById('i_searchTitle').textContent = t.searchTitle;
+  document.getElementById('i_searchSub').textContent = t.searchSub;
+  document.getElementById('trackInput').placeholder = t.inputPlaceholder;
+  document.getElementById('trackBtn').textContent = t.trackBtn;
+  document.getElementById('i_trackingIdLbl').textContent = t.trackingIdLbl;
+  document.getElementById('i_fromLbl').textContent = t.fromLbl;
+  document.getElementById('i_toLbl').textContent = t.toLbl;
+  document.getElementById('i_receiverLbl').textContent = t.receiverLbl;
+  document.getElementById('i_goodsLbl').textContent = t.goodsLbl;
+  document.getElementById('i_serviceLbl').textContent = t.serviceLbl;
+  document.getElementById('i_weightLbl').textContent = t.weightLbl;
+  document.getElementById('i_dateShippedLbl').textContent = t.dateShippedLbl;
+  document.getElementById('i_etaLbl').textContent = t.etaLbl;
+  document.getElementById('i_timelineTitle').textContent = t.timelineTitle;
+  document.getElementById('i_timelineSub').textContent = t.timelineSub;
+  document.getElementById('i_notesLbl').textContent = t.notesLbl;
+  document.getElementById('i_emptyState').textContent = t.emptyState;
+  document.getElementById('i_footerName').textContent = t.footerName;
+
+  const err = document.getElementById('searchErr');
+  if (err.style.display === 'block' && err.dataset.kind) {
+    err.textContent = t[err.dataset.kind] || err.textContent;
+  }
+
+  // Re-render any currently displayed shipment result with the new language
+  if (currentShipmentData) {
+    renderResult(currentShipmentData);
+  }
+  if (document.getElementById('langOverlay').classList.contains('open')) buildLangList();
+}
+
 
 function esc(str) {
   const d = document.createElement('div');
@@ -406,37 +664,47 @@ async function lookupShipment() {
   const id = document.getElementById('trackInput').value.trim().toUpperCase();
   const err = document.getElementById('searchErr');
   const btn = document.getElementById('trackBtn');
+  const t = I18N[currentLang] || I18N.en;
   err.style.display = 'none';
-  if (!id) { err.textContent = 'Please enter a tracking ID.'; err.style.display = 'block'; return; }
+  delete err.dataset.kind;
+  if (!id) { err.textContent = t.errEmpty; err.dataset.kind = 'errEmpty'; err.style.display = 'block'; return; }
 
-  btn.innerHTML = '<span class="spinner"></span> Searching…';
+  btn.innerHTML = '<span class="spinner"></span> ' + t.trackBtnLoading;
   btn.disabled = true;
   try {
     const shipments = await fetchShipments();
     const s = shipments[id];
     if (!s) {
-      err.textContent = 'No shipment found with that tracking ID. Please check and try again.';
+      err.textContent = t.errNotFound;
+      err.dataset.kind = 'errNotFound';
       err.style.display = 'block';
+      currentShipmentData = null;
       document.getElementById('resultArea').classList.remove('show');
       document.getElementById('emptyState').style.display = 'block';
     } else {
+      currentShipmentData = s;
       renderResult(s);
     }
   } catch(e) {
-    err.textContent = 'Could not reach tracking service. Please try again shortly.';
+    err.textContent = t.errNetwork;
+    err.dataset.kind = 'errNetwork';
     err.style.display = 'block';
   }
-  btn.innerHTML = 'Track';
+  btn.innerHTML = t.trackBtn;
   btn.disabled = false;
 }
 
 function renderResult(s) {
+  currentShipmentData = s;
   document.getElementById('emptyState').style.display = 'none';
   document.getElementById('resultArea').classList.add('show');
 
+  const t = I18N[currentLang] || I18N.en;
+  const stageIdx = STAGES.indexOf(s.status);
+
   setText('r_id', s.id);
   const pill = document.getElementById('r_statusPill');
-  pill.textContent = s.status;
+  pill.textContent = stageIdx >= 0 ? t.stages[stageIdx] : s.status;
   pill.className = 'status-pill ' + statusClass(s.status);
 
   setText('r_origin', s.origin);
@@ -461,6 +729,7 @@ function renderResult(s) {
 }
 
 function renderTimelineHtml(s) {
+  const t = I18N[currentLang] || I18N.en;
   const curIdx = STAGES.indexOf(s.status);
   const stageTimes = {};
   (s.history || []).forEach(h => {
@@ -472,10 +741,11 @@ function renderTimelineHtml(s) {
     const done = curIdx >= 0 && i <= curIdx;
     const isCurrent = i === curIdx;
     const time = stageTimes[stage];
+    const label = t.stages[i] || stage;
     return `<div class="tl-item ${done ? 'done' : ''} ${isCurrent ? 'current' : ''}">
       <div class="tl-check">${done ? '✔' : ''}</div>
       <div class="tl-body">
-        <div class="tl-label">${esc(stage)}</div>
+        <div class="tl-label">${esc(label)}</div>
         ${time ? `<div class="tl-time">${fmtDate(time)}</div>` : ''}
       </div>
     </div>`;
@@ -574,6 +844,7 @@ document.getElementById('trackInput').addEventListener('keydown', e => { if (e.k
       document.querySelectorAll('.hub-dot').forEach(d => d.classList.add('done'));
       setTimeout(() => {
         splash.classList.add('dismiss');
+        document.getElementById('siteHeader').classList.add('revealed');
         setTimeout(() => { splash.style.display = 'none'; }, 700);
       }, 450);
     }
@@ -601,6 +872,12 @@ document.getElementById('trackInput').addEventListener('keydown', e => { if (e.k
   }
   tick();
   setInterval(tick, 1000);
+})();
+
+/* ─── Restore saved language from cookie ─── */
+(function(){
+  const saved = getCookie(COOKIE_NAME);
+  applyLanguage(saved && I18N[saved] ? saved : 'en');
 })();
 
 </script>
